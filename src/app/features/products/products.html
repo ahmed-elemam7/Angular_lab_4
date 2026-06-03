@@ -1,0 +1,51 @@
+<div class="container mt-4">
+
+    <app-product-filter [categories]="categories" [totalCartPrice]="totalCartPrice"
+        (categoryChanged)="changeCategory($event)">
+    </app-product-filter>
+
+    <div class="row mt-4">
+
+        @for (product of filteredProducts; track product.id) {
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100">
+                <img [src]="product.imgUrl" class="card-img-top">
+
+                <div class="card-body">
+                    <h5>{{ product.name }}</h5>
+
+                    <p>Category: {{ getCategoryName(product.catId) }}</p>
+
+                    <p>Price: {{ product.price }}</p>
+
+                    <p>
+                        Available Quantity:
+                        <strong>{{ product.quantity }}</strong>
+                    </p>
+
+                    <p-rating [ngModel]="product.rating" [readonly]="true">
+                    </p-rating>
+
+                    <br><br>
+
+                    @if(product.quantity > 0) {
+                    <p-tag value="In Stock" severity="success"></p-tag>
+                    }
+                    @else {
+                    <p-tag value="Out of Stock" severity="danger"></p-tag>
+                    }
+
+                    <br><br>
+
+                    <p-button label="Add To Cart" [disabled]="product.quantity === 0" (onClick)="addToCart(product)">
+                    </p-button>
+
+                </div>
+            </div>
+
+        </div>
+        }
+
+    </div>
+</div>

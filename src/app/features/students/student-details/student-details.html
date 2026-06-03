@@ -1,0 +1,47 @@
+<div class="container mt-4">
+    <h2>Students List</h2>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (student of students(); track student.id) {
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.age }}</td>
+                <td>
+                    <button class="btn btn-info me-2" (click)="showDetails(student)">
+                        Details
+                    </button>
+
+                    <button class="btn btn-warning" (click)="editStudent(student)">
+                        Edit
+                    </button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (selectedStudentForDetails()) {
+    <div class="card mt-4">
+        <div class="card-header">
+            Student Details
+        </div>
+
+        <div class="card-body">
+            <p><strong>ID:</strong> {{ selectedStudentForDetails()?.id }}</p>
+            <p><strong>Name:</strong> {{ selectedStudentForDetails()?.name }}</p>
+            <p><strong>Age:</strong> {{ selectedStudentForDetails()?.age }}</p>
+        </div>
+    </div>
+    }
+</div>

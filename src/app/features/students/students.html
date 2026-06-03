@@ -1,0 +1,10 @@
+<app-student-add (studentAdded)="addStudent($event)">
+</app-student-add>
+
+<app-student-details [students]="students" (studentSelected)="selectStudent($event)">
+</app-student-details>
+
+@if (selectedStudent) {
+<app-student-edit [student]="selectedStudent" (studentUpdated)="updateStudent($event)">
+</app-student-edit>
+}
